@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <meta charset="utf-8" />
 
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="main.css" />
 <script src="https://cdn.jsdelivr.net/npm/skapi-js@latest/dist/skapi.js"></script>
 
-<script src="service.js"></script>
+<script src="project.js"></script>
 
 <dialog id="el_dl_calling"></dialog>
 <dialog id="el_dl_incoming"></dialog>
@@ -118,7 +118,13 @@
         <br /><br />
 
         <form
-            onsubmit="event.preventDefault(); rtcConnection.channels.default.send(document.getElementById('el_input_rtcMessage').value); this.reset();"
+            onsubmit="
+                event.preventDefault();
+                rtcConnection.channels.default.send(
+                    document.getElementById('el_input_rtcMessage').value,
+                );
+                this.reset();
+            "
         >
             <input
                 type="text"
@@ -276,7 +282,7 @@
         }
 
         let RealtimeParticipants = document.getElementById(
-            "RealtimeParticipants"
+            "RealtimeParticipants",
         );
         let username = `${user.name || user.email || user.user_id}`;
 

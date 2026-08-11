@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" href="main.css" />
 <script src="https://cdn.jsdelivr.net/npm/skapi-js@latest/dist/skapi.js"></script>
 
-<script src="service.js"></script>
+<script src="project.js"></script>
 <script>
     /*
         Check if the user is logged in.
@@ -21,9 +21,7 @@
 
     <form
         action="login.html"
-        onsubmit="
-        skapi.signup(event).catch(err => alert(err.message) );
-    "
+        onsubmit="skapi.signup(event).catch((err) => alert(err.message))"
     >
         <h1>Sign Up</h1>
 
